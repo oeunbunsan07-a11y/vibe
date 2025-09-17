@@ -1,11 +1,11 @@
 
-import { Button } from "@/components/ui/button";
+import { prisma } from "@/lib/db";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await prisma.post.findMany();
   return (
     <div>
-        <h3 className="text-amber-50">Home</h3>
-        <Button>Click</Button>
+        {JSON.stringify(posts, null, 2)}
     </div>
   );
 }
